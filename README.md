@@ -76,5 +76,5 @@
 ### 📈 My GitHub Stats
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=aryankasaudhan07&theme=tokyonight&hide_border=true" alt="Total contributions, current streak and longest streak" />
+  <img src="https://streak-stats.demolab.com?user=aryankasaudhan07&theme=tokyonight&hide_border=true&v=2" alt="Total contributions, current streak and longest streak" />
 </p>
