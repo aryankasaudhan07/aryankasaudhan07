@@ -1,0 +1,646 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 850 300" width="850" height="300" role="img" aria-label="Painterly animated space banner: a waving astronaut tethered to a docked shuttle, a ringed planet with an orbiting moon, flowing starry-sky brushstrokes and a rocket crossing the sky">
+  <title>Painterly Space Astronaut Waving</title>
+  <defs>
+    <!-- Banner rounded clip -->
+    <clipPath id="bannerClip">
+      <rect width="850" height="300" rx="18" ry="18" />
+    </clipPath>
+
+    <!-- Planet surface clip -->
+    <clipPath id="planetClip">
+      <circle cx="268" cy="162" r="84" />
+    </clipPath>
+
+    <!-- Painterly edge & impasto texture filters -->
+    <filter id="paintStroke" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    <filter id="softBrush" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5.5" />
+    </filter>
+
+    <filter id="starHalo" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Canvas grain overlay pattern -->
+    <pattern id="canvasWeave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M 0 3 L 6 3 M 3 0 L 3 6" stroke="#FFFBEB" stroke-width="0.45" opacity="0.035" />
+    </pattern>
+
+    <!-- Deep oil-painted night sky gradient -->
+    <linearGradient id="skyBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091128" />
+      <stop offset="35%" stop-color="#132247" />
+      <stop offset="70%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#141132" />
+    </linearGradient>
+
+    <!-- Soft painted nebula washes -->
+    <radialGradient id="washAmber" cx="30%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#EC4899" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#091128" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="washTeal" cx="72%" cy="42%" r="44%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20" />
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#091128" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="68%">
+      <stop offset="60%" stop-color="#050816" stop-opacity="0" />
+      <stop offset="100%" stop-color="#040612" stop-opacity="0.58" />
+    </radialGradient>
+
+    <!-- Painterly planet gradients -->
+    <radialGradient id="planetAura" cx="50%" cy="50%" r="50%">
+      <stop offset="58%" stop-color="#FDBA74" stop-opacity="0.28" />
+      <stop offset="78%" stop-color="#F472B6" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#312E81" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="planetPaint" x1="12%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="22%" stop-color="#FB923C" />
+      <stop offset="52%" stop-color="#E11D48" />
+      <stop offset="80%" stop-color="#6D28D9" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+
+    <radialGradient id="planetShadow" cx="30%" cy="28%" r="74%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.16" />
+      <stop offset="55%" stop-color="#1E1B4B" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#090D24" stop-opacity="0.68" />
+    </radialGradient>
+
+    <linearGradient id="ringPaint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.12" />
+      <stop offset="22%" stop-color="#FDE68A" stop-opacity="0.88" />
+      <stop offset="48%" stop-color="#FDBA74" stop-opacity="0.92" />
+      <stop offset="76%" stop-color="#C084FC" stop-opacity="0.80" />
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.14" />
+    </linearGradient>
+
+    <!-- Painterly astronaut warm-lit / cool-shadowed gradients -->
+    <linearGradient id="suitPaint" x1="5%" y1="15%" x2="95%" y2="85%">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="42%" stop-color="#F1F5F9" />
+      <stop offset="78%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+
+    <linearGradient id="suitShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+
+    <linearGradient id="visorPaint" x1="10%" y1="10%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="20%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <linearGradient id="meteorPaint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0" />
+      <stop offset="65%" stop-color="#FDE68A" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="1" />
+    </linearGradient>
+
+    <!-- Reusable painterly starfield tiles (850x300) for seamless parallax drift -->
+    <g id="starsSlowTile">
+      <ellipse cx="42" cy="46" rx="1.8" ry="1.3" transform="rotate(-15 42 46)" fill="#FEF3C7" opacity="0.82" ><animate attributeName="opacity" values="0.82;0.15;0.82" dur="2.6s" repeatCount="indefinite"/></ellipse>
+      <circle cx="96" cy="128" r="1.3" fill="#E0F2FE" opacity="0.6" />
+      <ellipse cx="148" cy="34" rx="2.1" ry="1.6" transform="rotate(20 148 34)" fill="#FDE68A" opacity="0.85" ><animate attributeName="opacity" values="0.85;0.15;0.85" dur="3.4s" repeatCount="indefinite"/></ellipse>
+      <circle cx="204" cy="58" r="1.2" fill="#FFFBEB" opacity="0.55" />
+      <circle cx="292" cy="264" r="1.8" fill="#FDBA74" opacity="0.75" ><animate attributeName="opacity" values="0.75;0.15;0.75" dur="3.6s" repeatCount="indefinite"/></circle>
+      <circle cx="358" cy="78" r="1.4" fill="#BAE6FD" opacity="0.65" ><animate attributeName="opacity" values="0.65;0.15;0.65" dur="2.2s" repeatCount="indefinite"/></circle>
+      <ellipse cx="412" cy="224" rx="1.9" ry="1.4" fill="#E9D5FF" opacity="0.78" />
+      <circle cx="456" cy="42" r="1.5" fill="#FEF3C7" opacity="0.7" ><animate attributeName="opacity" values="0.7;0.15;0.7" dur="3.8s" repeatCount="indefinite"/></circle>
+      <circle cx="508" cy="270" r="1.7" fill="#BAE6FD" opacity="0.8" />
+      <circle cx="578" cy="48" r="1.3" fill="#FFFBEB" opacity="0.6" ><animate attributeName="opacity" values="0.6;0.15;0.6" dur="2.9s" repeatCount="indefinite"/></circle>
+      <ellipse cx="645" cy="238" rx="1.8" ry="1.4" fill="#FBCFE8" opacity="0.75" />
+      <circle cx="696" cy="36" r="1.6" fill="#FDE68A" opacity="0.82" ><animate attributeName="opacity" values="0.82;0.15;0.82" dur="3.1s" repeatCount="indefinite"/></circle>
+      <circle cx="748" cy="182" r="1.4" fill="#E0F2FE" opacity="0.68" />
+      <ellipse cx="798" cy="54" rx="2.0" ry="1.5" fill="#FEF3C7" opacity="0.85" />
+      <circle cx="826" cy="252" r="1.4" fill="#FFFBEB" opacity="0.68" ><animate attributeName="opacity" values="0.68;0.15;0.68" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="74" cy="262" r="1.5" fill="#DDD6FE" opacity="0.65" ><animate attributeName="opacity" values="0.65;0.15;0.65" dur="2.8s" repeatCount="indefinite"/></circle>
+      <circle cx="176" cy="278" r="1.4" fill="#FFFBEB" opacity="0.6" />
+      <circle cx="432" cy="138" r="1.2" fill="#BAE6FD" opacity="0.55" />
+      <circle cx="718" cy="274" r="1.5" fill="#FDE68A" opacity="0.7" />
+    </g>
+
+    <g id="starsFastTile">
+      <g opacity="0.92">
+        <circle cx="66" cy="84" r="4.5" fill="#FDE68A" opacity="0.18" />
+        <circle cx="66" cy="84" r="2.1" fill="#FFFBEB" />
+      </g>
+      <g opacity="0.88">
+        <circle cx="132" cy="228" r="4.0" fill="#7DD3FC" opacity="0.18" />
+        <circle cx="132" cy="228" r="1.8" fill="#E0F2FE" />
+      </g>
+      <g opacity="0.92">
+        <circle cx="384" cy="36" r="5.0" fill="#FDBA74" opacity="0.20" />
+        <circle cx="384" cy="36" r="2.2" fill="#FEF3C7" />
+      </g>
+      <g opacity="0.88">
+        <circle cx="468" cy="258" r="4.2" fill="#F9A8D4" opacity="0.20" />
+        <circle cx="468" cy="258" r="2.0" fill="#FFF1F2" />
+      </g>
+      <g opacity="0.9">
+        <circle cx="662" cy="88" r="4.6" fill="#7DD3FC" opacity="0.20" />
+        <circle cx="662" cy="88" r="2.1" fill="#FFFBEB" />
+      </g>
+      <g opacity="0.92">
+        <circle cx="764" cy="236" r="5.0" fill="#FDE68A" opacity="0.22" />
+        <circle cx="764" cy="236" r="2.3" fill="#FFFBEB" />
+      </g>
+      <g opacity="0.85">
+        <circle cx="818" cy="118" r="3.8" fill="#C4B5FD" opacity="0.20" />
+        <circle cx="818" cy="118" r="1.8" fill="#F5F3FF" />
+      </g>
+    </g>
+    <!-- Enhancement defs -->
+    <clipPath id="visorClip">
+      <rect x="-24" y="-67" width="48" height="33" rx="16" />
+    </clipPath>
+    <!-- moon orbit halves, in the ring's tilted frame -->
+    <clipPath id="orbitBack"><rect x="0" y="-100" width="850" height="262" /></clipPath>
+    <clipPath id="orbitFront"><rect x="0" y="162" width="850" height="300" /></clipPath>
+    <radialGradient id="moonPaint" cx="35%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="45%" stop-color="#C7D2FE" />
+      <stop offset="100%" stop-color="#4C1D95" />
+    </radialGradient>
+    <linearGradient id="flamePaint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="35%" stop-color="#FDE68A" />
+      <stop offset="70%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="trailPaint" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.85" />
+      <stop offset="40%" stop-color="#F472B6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <g id="moonBody">
+      <circle r="11" fill="url(#moonPaint)" filter="url(#paintStroke)" />
+      <circle cx="-3" cy="-2" r="2.6" fill="#6D28D9" opacity="0.35" />
+      <circle cx="4" cy="4" r="1.8" fill="#6D28D9" opacity="0.3" />
+      <path d="M -7 -5 Q -3 -9 3 -8" fill="none" stroke="#FFFBEB" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+    </g>
+  </defs>
+
+  <style><![CDATA[
+    /* Seamless parallax moving stars */
+    .stars-slow {
+      animation: driftLeft 34s linear infinite;
+    }
+    .stars-fast {
+      animation: driftLeft 19s linear infinite;
+    }
+    @keyframes driftLeft {
+      0%   { transform: translateX(0px); }
+      100% { transform: translateX(-850px); }
+    }
+
+    /* Painterly pulsing star halos */
+    .halo-pulse-1 {
+      animation: haloPulse 3.2s ease-in-out infinite;
+    }
+    .halo-pulse-2 {
+      animation: haloPulse 4.0s ease-in-out 1.2s infinite;
+    }
+    .halo-pulse-3 {
+      animation: haloPulse 3.6s ease-in-out 0.6s infinite;
+    }
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.88); }
+      50%      { opacity: 1; transform: scale(1.16); }
+    }
+
+    /* Painterly shooting stars */
+    .meteor-1 {
+      animation: shootOne 7s ease-in infinite;
+      opacity: 0;
+    }
+    .meteor-2 {
+      animation: shootTwo 9.2s ease-in 3.5s infinite;
+      opacity: 0;
+    }
+    @keyframes shootOne {
+      0%   { transform: translate(0px, 0px); opacity: 0; }
+      6%   { opacity: 0.95; }
+      18%  { transform: translate(230px, 88px); opacity: 0; }
+      100% { transform: translate(230px, 88px); opacity: 0; }
+    }
+    @keyframes shootTwo {
+      0%   { transform: translate(0px, 0px); opacity: 0; }
+      5%   { opacity: 0.9; }
+      16%  { transform: translate(200px, 76px); opacity: 0; }
+      100% { transform: translate(200px, 76px); opacity: 0; }
+    }
+
+    /* Gentle planet drift */
+    .planet-group {
+      animation: planetBob 7.5s ease-in-out infinite;
+    }
+    @keyframes planetBob {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    /* Astronaut zero-G floating motion */
+    .astronaut-float {
+      animation: astroFloat 4.4s ease-in-out infinite;
+    }
+    @keyframes astroFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
+      50%      { transform: translateY(-10px) rotate(2.5deg); }
+    }
+
+    /* Astronaut waving right arm */
+    .wave-arm {
+      transform-origin: 24px -10px;
+      animation: waveHand 1.05s ease-in-out infinite;
+    }
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(-16deg); }
+      50%      { transform: rotate(20deg); }
+    }
+
+    /* Painterly motion brush arcs near waving hand */
+    .wave-arcs {
+      animation: pulseArcs 1.05s ease-in-out infinite;
+    }
+    @keyframes pulseArcs {
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 0.95; }
+    }
+
+    /* Gentle suit indicator glow */
+    /* Docked shuttle bobbing */
+    .ship-bob {
+      animation: shipBob 6s ease-in-out infinite;
+    }
+    @keyframes shipBob {
+      0%, 100% { transform: translateY(0px) rotate(-7deg); }
+      50%      { transform: translateY(-6px) rotate(-4deg); }
+    }
+
+    .blink-led {
+      animation: ledBlink 2.2s ease-in-out infinite;
+    }
+    @keyframes ledBlink {
+      0%, 100% { opacity: 0.4; }
+      50%      { opacity: 1; }
+    }
+  ]]></style>
+
+  <g clip-path="url(#bannerClip)">
+    <!-- Base oil-painted night sky -->
+    <rect width="850" height="300" fill="url(#skyBase)" />
+    <rect width="850" height="300" fill="url(#washAmber)" />
+    <rect width="850" height="300" fill="url(#washTeal)" />
+
+    <!-- Swirling Impressionist brushstroke currents across the sky -->
+    <g filter="url(#softBrush)" opacity="0.46" fill="none" stroke-linecap="round">
+      <path d="M -30 92 Q 120 35 280 86 T 590 74 T 880 112" stroke="#38BDF8" stroke-width="26" opacity="0.28" />
+      <path d="M -20 225 Q 150 265 340 202 T 660 222 T 880 178" stroke="#A855F7" stroke-width="30" opacity="0.26" />
+      <path d="M 80 155 Q 240 110 420 165 T 760 135" stroke="#F472B6" stroke-width="22" opacity="0.18" />
+      <path d="M 350 48 Q 490 18 640 72 T 860 54" stroke="#FDE68A" stroke-width="14" opacity="0.16" />
+    </g>
+
+    <!-- Crisp impasto brushstroke swirls (Starry-Night rhythm) -->
+    <g filter="url(#paintStroke)" fill="none" stroke-linecap="round" opacity="0.34">
+      <path d="M 24 72 Q 110 38 196 64" stroke="#7DD3FC" stroke-width="4.5" stroke-dasharray="28 14 16 12" ><animate attributeName="stroke-dashoffset" values="0;-70" dur="5.0s" repeatCount="indefinite"/></path>
+      <path d="M 372 78 Q 452 44 532 68" stroke="#93C5FD" stroke-width="4" stroke-dasharray="24 12 14 10" ><animate attributeName="stroke-dashoffset" values="0;-60" dur="4.3s" repeatCount="indefinite"/></path>
+      <path d="M 656 124 Q 742 86 824 116" stroke="#C4B5FD" stroke-width="4.5" stroke-dasharray="30 14 18 12" ><animate attributeName="stroke-dashoffset" values="0;-74" dur="5.3s" repeatCount="indefinite"/></path>
+      <path d="M 362 246 Q 466 218 574 252" stroke="#F9A8D4" stroke-width="4" stroke-dasharray="22 14 14 12" ><animate attributeName="stroke-dashoffset" values="0;-62" dur="4.4s" repeatCount="indefinite"/></path>
+      <path d="M 664 258 Q 742 224 820 242" stroke="#FDE68A" stroke-width="3.8" stroke-dasharray="20 12 12 10" ><animate attributeName="stroke-dashoffset" values="0;-54" dur="3.9s" repeatCount="indefinite"/></path>
+      <path d="M 22 238 Q 92 272 164 254" stroke="#60A5FA" stroke-width="4.2" stroke-dasharray="24 12 14 10" ><animate attributeName="stroke-dashoffset" values="0;-60" dur="4.3s" repeatCount="indefinite"/></path>
+    </g>
+
+    <!-- Layer 1: Slow moving painted stars -->
+    <g class="stars-slow">
+      <use href="#starsSlowTile" xlink:href="#starsSlowTile" x="0" y="0" />
+      <use href="#starsSlowTile" xlink:href="#starsSlowTile" x="850" y="0" />
+    </g>
+
+    <!-- Layer 2: Faster foreground moving stars -->
+    <g class="stars-fast">
+      <use href="#starsFastTile" xlink:href="#starsFastTile" x="0" y="0" />
+      <use href="#starsFastTile" xlink:href="#starsFastTile" x="850" y="0" />
+    </g>
+
+    <!-- Luminous Impressionist ringed stars (twinkling in place) -->
+    <g transform="translate(96, 62)">
+      <g class="halo-pulse-1">
+        <circle cx="0" cy="0" r="16" fill="none" stroke="#FDE68A" stroke-width="2.2" stroke-dasharray="8 6" opacity="0.48" />
+        <circle cx="0" cy="0" r="9.5" fill="#FDE68A" opacity="0.26" filter="url(#starHalo)" />
+        <circle cx="0" cy="0" r="4.2" fill="#FFFBEB" />
+      </g>
+    </g>
+    <g transform="translate(432, 54)">
+      <g class="halo-pulse-2">
+        <circle cx="0" cy="0" r="13" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-dasharray="7 5" opacity="0.45" />
+        <circle cx="0" cy="0" r="7.5" fill="#7DD3FC" opacity="0.26" filter="url(#starHalo)" />
+        <circle cx="0" cy="0" r="3.4" fill="#F0F9FF" />
+      </g>
+    </g>
+    <g transform="translate(756, 74)">
+      <g class="halo-pulse-3">
+        <circle cx="0" cy="0" r="15" fill="none" stroke="#FDBA74" stroke-width="2.1" stroke-dasharray="8 6" opacity="0.48" />
+        <circle cx="0" cy="0" r="8.8" fill="#FDBA74" opacity="0.28" filter="url(#starHalo)" />
+        <circle cx="0" cy="0" r="3.8" fill="#FFFBEB" />
+      </g>
+    </g>
+    <g transform="translate(648, 268)">
+      <g class="halo-pulse-1">
+        <circle cx="0" cy="0" r="12" fill="none" stroke="#F9A8D4" stroke-width="1.9" stroke-dasharray="6 5" opacity="0.45" />
+        <circle cx="0" cy="0" r="7" fill="#F9A8D4" opacity="0.25" filter="url(#starHalo)" />
+        <circle cx="0" cy="0" r="3.2" fill="#FFF1F2" />
+      </g>
+    </g>
+
+    <!-- Painterly shooting stars -->
+    <g transform="translate(180, 24)">
+      <g class="meteor-1">
+        <g transform="rotate(21)">
+          <line x1="0" y1="0" x2="78" y2="0" stroke="url(#meteorPaint)" stroke-width="3" stroke-linecap="round" />
+          <circle cx="78" cy="0" r="2.8" fill="#FFFBEB" />
+        </g>
+      </g>
+    </g>
+    <g transform="translate(490, 20)">
+      <g class="meteor-2">
+        <g transform="rotate(21)">
+          <line x1="0" y1="0" x2="64" y2="0" stroke="url(#meteorPaint)" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="64" cy="0" r="2.3" fill="#FFFBEB" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Distant painted rocket crossing the sky -->
+    <g opacity="0.9">
+      <g transform="scale(0.5)">
+        <path d="M -24 -5 Q -150 0 -24 5 Z" fill="url(#trailPaint)" filter="url(#softBrush)" />
+        <g transform="translate(-24 0)">
+          <path d="M 0 -6 Q -26 0 0 6 Z" fill="url(#flamePaint)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1.35 0.8;0.9 1.1;1 1" dur="0.35s" repeatCount="indefinite" />
+          </path>
+        </g>
+        <g filter="url(#paintStroke)">
+          <path d="M -24 -10 L -40 -22 L -12 -10 Z M -24 10 L -40 22 L -12 10 Z" fill="#F472B6" />
+          <path d="M -26 -9 L 14 -9 Q 32 -7 40 0 Q 32 7 14 9 L -26 9 Z" fill="url(#suitPaint)" stroke="#64748B" stroke-width="2" />
+          <circle cx="16" cy="0" r="4.5" fill="url(#visorPaint)" stroke="#334155" stroke-width="1.5" />
+          <path d="M -18 9 L -18 -9" stroke="#F59E0B" stroke-width="3" />
+        </g>
+      </g>
+      <animateMotion path="M -80 250 C 180 150 520 40 940 20" dur="18s" rotate="auto" repeatCount="indefinite" />
+    </g>
+
+    <!-- Hand-Painted Ringed Planet (Left-Center) -->
+    <g class="planet-group">
+      <!-- Warm painted glow around planet -->
+      <circle cx="268" cy="162" r="118" fill="url(#planetAura)" />
+
+      <!-- Back half of painterly ring -->
+      <g transform="rotate(-18 268 162)" filter="url(#paintStroke)">
+        <path d="M 122 162 A 146 36 0 0 1 414 162" fill="none" stroke="url(#ringPaint)" stroke-width="16" stroke-linecap="round" opacity="0.72" />
+        <path d="M 138 162 A 130 29 0 0 1 398 162" fill="none" stroke="#FEF3C7" stroke-width="3.2" stroke-dasharray="36 12 22 10" opacity="0.42" ><animate attributeName="stroke-dashoffset" values="0;80" dur="4.0s" repeatCount="indefinite"/></path>
+      </g>
+
+      <!-- Moon, back half of orbit (hidden by the planet) -->
+      <g transform="rotate(-18 268 162)">
+        <g clip-path="url(#orbitBack)">
+          <g><use href="#moonBody" xlink:href="#moonBody" transform="rotate(18)" />
+            <animateMotion path="M 93 162 A 175 46 0 1 0 443 162 A 175 46 0 1 0 93 162" dur="16s" repeatCount="indefinite" /></g>
+        </g>
+      </g>
+
+      <!-- Planet sphere with painterly edges -->
+      <circle cx="268" cy="162" r="84" fill="url(#planetPaint)" filter="url(#paintStroke)" />
+
+      <!-- Impasto cloud bands, brush dabs, and shading clipped to planet -->
+      <g clip-path="url(#planetClip)">
+        <g filter="url(#paintStroke)">
+          <path d="M 172 118 Q 268 96 364 128 L 364 146 Q 268 118 172 138 Z" fill="#FEF08A" opacity="0.34" />
+          <path d="M 172 146 Q 268 124 364 158" fill="none" stroke="#FDBA74" stroke-width="9" stroke-linecap="round" stroke-dasharray="48 14 34 12" opacity="0.46" ><animate attributeName="stroke-dashoffset" values="0;-108" dur="5.0s" repeatCount="indefinite"/></path>
+          <path d="M 170 170 Q 268 152 366 184 L 366 202 Q 268 174 170 192 Z" fill="#C084FC" opacity="0.30" />
+          <path d="M 176 204 Q 268 188 360 214" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-dasharray="38 14 26 12" opacity="0.28" ><animate attributeName="stroke-dashoffset" values="0;-90" dur="5.0s" repeatCount="indefinite"/></path>
+          <!-- Painted storm swirl & craters -->
+          <ellipse cx="232" cy="134" rx="18" ry="10" transform="rotate(-14 232 134)" fill="#F43F5E" opacity="0.35" />
+          <ellipse cx="230" cy="133" rx="10" ry="5" transform="rotate(-14 230 133)" fill="#FEF08A" opacity="0.32" />
+          <ellipse cx="304" cy="194" rx="19" ry="11" transform="rotate(-10 304 194)" fill="#1E1B4B" opacity="0.32" />
+          <circle cx="246" cy="212" r="9" fill="#312E81" opacity="0.28" />
+        </g>
+        <!-- Spherical painterly shadow & sunlit rim -->
+        <circle cx="268" cy="162" r="84" fill="url(#planetShadow)" />
+        <path d="M 196 122 A 76 76 0 0 1 304 90" fill="none" stroke="#FFFBEB" stroke-width="4.5" stroke-linecap="round" opacity="0.48" filter="url(#paintStroke)" />
+      </g>
+
+      <!-- Front half of painterly ring -->
+      <g transform="rotate(-18 268 162)" filter="url(#paintStroke)">
+        <path d="M 122 162 A 146 36 0 0 0 414 162" fill="none" stroke="url(#ringPaint)" stroke-width="17" stroke-linecap="round" />
+        <path d="M 136 162 A 132 29 0 0 0 400 162" fill="none" stroke="#FFFBEB" stroke-width="3.2" stroke-dasharray="44 12 24 10" opacity="0.58" ><animate attributeName="stroke-dashoffset" values="0;-90" dur="4.0s" repeatCount="indefinite"/></path>
+        <path d="M 152 165 A 116 24 0 0 0 384 165" fill="none" stroke="#F472B6" stroke-width="2.5" stroke-dasharray="28 16" opacity="0.42" ><animate attributeName="stroke-dashoffset" values="0;-44" dur="4.0s" repeatCount="indefinite"/></path>
+      </g>
+    </g>
+
+    <!-- Moon, front half of orbit (needs the planet's bob, so it shares the same animation class) -->
+    <g class="planet-group">
+      <g transform="rotate(-18 268 162)">
+        <g clip-path="url(#orbitFront)">
+          <g><use href="#moonBody" xlink:href="#moonBody" transform="rotate(18)" />
+            <animateMotion path="M 93 162 A 175 46 0 1 0 443 162 A 175 46 0 1 0 93 162" dur="16s" repeatCount="indefinite" /></g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Tether from the shuttle to the astronaut's backpack (both ends are hidden under them) -->
+    <path fill="none" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round" opacity="0.8" filter="url(#paintStroke)"
+          d="M 724 214 C 690 268, 650 120, 596 172">
+      <animate attributeName="d" dur="6s" repeatCount="indefinite"
+               values="M 724 214 C 690 268, 650 120, 596 172;M 724 210 C 686 252, 640 132, 596 166;M 724 214 C 690 268, 650 120, 596 172" />
+    </path>
+
+    <!-- Painted docked shuttle (right) -->
+    <g transform="translate(752 214)">
+      <g class="ship-bob">
+        <!-- idle engine flame -->
+        <g transform="translate(62 0)">
+          <path d="M 0 -7 Q 34 0 0 7 Z" fill="url(#flamePaint)" filter="url(#paintStroke)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1.3 0.85;0.85 1.12;1 1" dur="0.4s" repeatCount="indefinite" />
+          </path>
+        </g>
+        <g filter="url(#paintStroke)">
+          <!-- fins -->
+          <path d="M 22 -12 L 50 -38 L 60 -36 L 52 -8 Z" fill="#F472B6" stroke="#9D174D" stroke-width="1.6" />
+          <path d="M 22 12 L 50 38 L 60 36 L 52 8 Z" fill="#E11D48" stroke="#9D174D" stroke-width="1.6" />
+          <!-- nozzle -->
+          <rect x="54" y="-10" width="11" height="20" rx="3" fill="#334155" />
+          <!-- hull -->
+          <path d="M -58 2 C -44 -22 30 -24 58 -10 L 58 10 C 30 24 -44 22 -58 2 Z"
+                fill="url(#suitPaint)" stroke="#64748B" stroke-width="2.2" />
+          <path d="M -44 -9 Q 0 -22 44 -14" fill="none" stroke="#FFFBEB" stroke-width="3.4" stroke-linecap="round" opacity="0.75" />
+          <path d="M -48 9 C -20 15 26 15 56 8" fill="none" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round" />
+          <!-- cockpit -->
+          <ellipse cx="-30" cy="-4" rx="15" ry="8.5" fill="url(#visorPaint)" stroke="#334155" stroke-width="1.8" />
+          <path d="M -38 -7 Q -32 -10 -25 -9" fill="none" stroke="#FFFBEB" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+          <!-- portholes -->
+          <circle cx="0" cy="-3" r="3.6" fill="#38BDF8" stroke="#334155" stroke-width="1.5" />
+          <circle cx="16" cy="-4" r="3.6" fill="#38BDF8" stroke="#334155" stroke-width="1.5" />
+          <circle cx="32" cy="-4" r="3.6" fill="#38BDF8" stroke="#334155" stroke-width="1.5" />
+        </g>
+        <!-- beacon -->
+        <circle cx="6" cy="-19" r="3" fill="#FDE68A" class="blink-led" filter="url(#starHalo)" />
+      </g>
+    </g>
+
+    <!-- Floating space dust around the astronaut -->
+    <g fill="#FFFBEB">
+      <circle cx="510" cy="230" r="1.6" opacity="0"><animate attributeName="cy" values="230;150" dur="5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.8;0" dur="5s" repeatCount="indefinite" /></circle>
+      <circle cx="628" cy="210" r="1.3" opacity="0"><animate attributeName="cy" values="210;120" dur="6.5s" begin="1.5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.7;0" dur="6.5s" begin="1.5s" repeatCount="indefinite" /></circle>
+      <circle cx="536" cy="120" r="1.2" fill="#FDE68A" opacity="0"><animate attributeName="cy" values="120;60" dur="5.5s" begin="3s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.75;0" dur="5.5s" begin="3s" repeatCount="indefinite" /></circle>
+      <circle cx="610" cy="260" r="1.5" fill="#BAE6FD" opacity="0"><animate attributeName="cy" values="260;180" dur="7s" begin="2.2s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.7;0" dur="7s" begin="2.2s" repeatCount="indefinite" /></circle>
+      <circle cx="490" cy="180" r="1.1" fill="#F9A8D4" opacity="0"><animate attributeName="cy" values="180;110" dur="6s" begin="4s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.7;0" dur="6s" begin="4s" repeatCount="indefinite" /></circle>
+    </g>
+
+    <!-- Painterly Floating Astronaut (Right-Center, Waving Only) -->
+    <g transform="translate(566, 166)">
+      <g class="astronaut-float">
+        <!-- Soft luminous rim behind astronaut -->
+        <ellipse cx="2" cy="-2" rx="64" ry="82" fill="#38BDF8" opacity="0.09" filter="url(#softBrush)" />
+
+        <!-- Painterly life-support backpack -->
+        <g filter="url(#paintStroke)">
+          <path d="M -38 -20 Q -40 -30 -28 -30 L 28 -30 Q 40 -30 38 -20 L 36 28 Q 36 38 24 38 L -24 38 Q -36 38 -36 28 Z"
+                fill="url(#suitShadow)" stroke="#475569" stroke-width="2.2" />
+          <path d="M -30 -22 L -30 28" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+        </g>
+
+        <!-- Left leg (organic curved suit silhouette) -->
+        <g transform="rotate(14 -14 38)" filter="url(#paintStroke)">
+          <path d="M -25 32 Q -27 52 -24 68 L -3 68 Q -1 50 -3 32 Z"
+                fill="url(#suitPaint)" stroke="#64748B" stroke-width="2" stroke-linejoin="round" />
+          <!-- Knee crease brushstroke -->
+          <path d="M -21 50 Q -14 53 -6 50" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Painted boot -->
+          <path d="M -26 64 Q -26 78 -14 78 L -4 78 Q 1 78 0 64 Z" fill="#1E293B" />
+          <path d="M -24 74 L -2 74" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- Right leg (floating slightly raised) -->
+        <g transform="rotate(-19 14 38)" filter="url(#paintStroke)">
+          <path d="M 3 32 Q 1 50 4 66 L 24 66 Q 27 48 24 32 Z"
+                fill="url(#suitPaint)" stroke="#64748B" stroke-width="2" stroke-linejoin="round" />
+          <path d="M 6 49 Q 14 52 21 49" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Painted boot -->
+          <path d="M 2 62 Q 1 76 14 76 L 23 76 Q 27 76 26 62 Z" fill="#1E293B" />
+          <path d="M 4 72 L 24 72" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- Left relaxed arm -->
+        <g transform="rotate(24 -24 -8)" filter="url(#paintStroke)">
+          <path d="M -39 -12 Q -43 8 -39 24 L -23 24 Q -20 6 -23 -12 Z"
+                fill="url(#suitPaint)" stroke="#64748B" stroke-width="2" stroke-linejoin="round" />
+          <path d="M -40 19 L -22 19" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" />
+          <circle cx="-31" cy="30" r="8.5" fill="#1E293B" />
+        </g>
+
+        <!-- Waving Right Arm -->
+        <g class="wave-arm">
+          <g filter="url(#paintStroke)">
+            <!-- Raised arm with painterly shading -->
+            <path d="M 22 -10 Q 48 -18 55 -48" fill="none" stroke="#64748B" stroke-width="21" stroke-linecap="round" />
+            <path d="M 22 -10 Q 48 -18 55 -48" fill="none" stroke="url(#suitPaint)" stroke-width="17" stroke-linecap="round" />
+            <!-- Warm rim highlight along arm -->
+            <path d="M 24 -15 Q 43 -22 49 -44" fill="none" stroke="#FFFBEB" stroke-width="3.2" stroke-linecap="round" opacity="0.7" />
+            <!-- Wrist cuff -->
+            <path d="M 45 -47 L 63 -43" stroke="#F59E0B" stroke-width="5.5" stroke-linecap="round" />
+            <!-- Waving gloved hand -->
+            <g transform="translate(57, -58) rotate(12)">
+              <path d="M -8 -7 Q -9 -10 -4 -10 L 5 -10 Q 10 -10 10 -4 L 9 5 Q 9 9 3 9 L -4 9 Q -9 9 -9 4 Z" fill="#1E293B" />
+              <!-- Thumb -->
+              <path d="M -8 1 Q -15 -2 -14 -7 Q -12 -9 -7 -4 Z" fill="#1E293B" />
+              <!-- Painted finger lines -->
+              <path d="M -3 -6 L -3 -1 M 1 -7 L 1 -1 M 5 -6 L 5 -1" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+          </g>
+          <!-- Soft painterly wave motion strokes -->
+          <g class="wave-arcs" fill="none" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round" filter="url(#paintStroke)">
+            <path d="M 74 -68 Q 82 -58 78 -46" />
+            <path d="M 83 -74 Q 93 -60 88 -42" stroke="#7DD3FC" opacity="0.75" />
+          </g>
+        </g>
+
+        <!-- Astronaut Torso (organic puffy spacesuit) -->
+        <g filter="url(#paintStroke)">
+          <path d="M -28 -16 Q -30 -26 -14 -26 L 14 -26 Q 30 -26 28 -16 L 26 30 Q 26 42 12 42 L -12 42 Q -26 42 -26 30 Z"
+                fill="url(#suitPaint)" stroke="#64748B" stroke-width="2" />
+          <!-- Warm sunlit left edge on torso -->
+          <path d="M -22 -14 Q -24 8 -21 26" fill="none" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+          <!-- Cool shadow brush on right torso -->
+          <path d="M 20 -12 Q 22 10 19 26" fill="none" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round" opacity="0.55" />
+
+          <!-- Suit belt -->
+          <path d="M -27 25 L 27 25" stroke="#334155" stroke-width="8.5" stroke-linecap="round" />
+          <rect x="-8" y="20" width="16" height="10" rx="3" fill="#F59E0B" />
+
+          <!-- Chest control panel -->
+          <rect x="-15" y="-8" width="30" height="22" rx="5" fill="#1E293B" stroke="#475569" stroke-width="1.5" />
+          <circle cx="-7" cy="0" r="2.6" fill="#38BDF8" />
+          <circle cx="0" cy="0" r="2.6" fill="#F472B6" class="blink-led" />
+          <circle cx="7" cy="0" r="2.6" fill="#FDE68A" />
+          <path d="M -9 8 L 9 8" stroke="#64748B" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- Helmet antenna -->
+        <line x1="-22" y1="-70" x2="-29" y2="-91" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+        <circle cx="-30" cy="-93" r="4.2" fill="#FDE68A" class="blink-led" filter="url(#starHalo)" />
+
+        <!-- Painterly Helmet -->
+        <g filter="url(#paintStroke)">
+          <circle cx="0" cy="-50" r="33" fill="url(#suitPaint)" stroke="#64748B" stroke-width="2.2" />
+          <!-- Warm golden rim light from the planet -->
+          <path d="M -25 -66 A 30 30 0 0 0 -24 -32" fill="none" stroke="#FEF08A" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
+          <!-- Collar ring -->
+          <path d="M -20 -22 Q 0 -18 20 -22" fill="none" stroke="#F59E0B" stroke-width="6.5" stroke-linecap="round" />
+          <!-- Side ear pods -->
+          <rect x="-36" y="-58" width="6.5" height="16" rx="3" fill="#475569" />
+          <rect x="29.5" y="-58" width="6.5" height="16" rx="3" fill="#475569" />
+        </g>
+
+        <!-- Glossy Painted Visor reflecting the starry cosmos -->
+        <rect x="-24" y="-67" width="48" height="33" rx="16" fill="url(#visorPaint)" stroke="#334155" stroke-width="2.2" />
+        <!-- Painterly sunset & star reflection inside visor -->
+        <path d="M -16 -60 Q -5 -64 6 -58" fill="none" stroke="#FFFBEB" stroke-width="3.5" stroke-linecap="round" opacity="0.72" />
+        <path d="M -14 -44 Q 0 -38 14 -46" fill="none" stroke="#F472B6" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+        <circle cx="12" cy="-56" r="2.2" fill="#FFFBEB" opacity="0.82" />
+        <circle cx="-11" cy="-50" r="1.4" fill="#FDE68A" opacity="0.75" />
+        <!-- Glint sweeping across the visor -->
+        <g clip-path="url(#visorClip)">
+          <rect x="-60" y="-80" width="9" height="60" fill="#FFFBEB" opacity="0.55" transform="skewX(-20)">
+            <animate attributeName="x" values="-60;-60;50;50" keyTimes="0;0.62;0.82;1" dur="5s" repeatCount="indefinite" />
+          </rect>
+        </g>
+      </g>
+    </g>
+
+    <!-- Subtle woven canvas texture & painted vignette -->
+    <rect width="850" height="300" fill="url(#canvasWeave)" />
+    <rect width="850" height="300" fill="url(#vignette)" />
+
+    <!-- Delicate warm painterly inner frame -->
+    <rect x="5" y="5" width="840" height="290" rx="14" ry="14" fill="none" stroke="#FDE68A" stroke-width="1.4" opacity="0.22" />
+  </g>
+</svg>
